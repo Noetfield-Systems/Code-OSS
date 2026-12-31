@@ -1,0 +1,17 @@
+{
+  "app": "Noetfield Code - OSS v0.3.app",
+  "nativeVersion": "0.3.0",
+  "bundleId": "com.noetfield.codeoss.local.v03",
+  "nativeName": "Noetfield Code - OSS v0.3",
+  "productName": "Noetfield Code - OSS v0.3",
+  "sharedDataFolderName": ".noetfield-code-oss-local-v03-shared",
+  "nativeExecutableSHA256": "9f1f36b80064640581d533e714b4b514fd48af7a7567d60680752248eccd9edd",
+  "launcherSHA256": "601e4fe2915d62224e56e15899f966d2de6421d5aec712563a93c55469b773e7",
+  "extensionFileCountByteMatched": 10,
+  "bundledExtensions": 97,
+  "builtInChatDisabledInInstalledProfile": true,
+  "oldAppPreserved": true,
+  "signedVerification": "PASSED",
+  "finalNativeStartup": "NOT_RUN to avoid additional OS prompt during founder work",
+  "nativeCodingReceipt": "native-coding-v03-receipt.json"
+}
