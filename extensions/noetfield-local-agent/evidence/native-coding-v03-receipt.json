@@ -1,0 +1,45 @@
+{
+  "result": {
+    "id": "b192b696-9329-4fe7-9dbb-1b407eb53b3a",
+    "state": "VERIFIED_LOCAL",
+    "file": "calc.cjs",
+    "before": "4daa5a652b1111ea94edbafda69ad080f9f636285d2c71172ee7d497b1b9660b",
+    "after": "6eab775aee4f27963517086b4ce4fdb50b4274ef4ff8eca7e71875ceab2210cb",
+    "test": "calc.test.cjs",
+    "testSHA": "6ac0c4813a7f1a2768653dcd3294312169ee3530f41fe06499b882a5ae717fc4",
+    "model": "resident-qwen-35b",
+    "usage": {
+      "promptTokens": 126,
+      "completionTokens": 39
+    },
+    "approved": true,
+    "at": "2026-12-31T10:47:05.672Z",
+    "verification": {
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 214,
+      "output": "\u2714 addition (1.099667ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 105.59075\n",
+      "passed": true,
+      "postSHA": "6eab775aee4f27963517086b4ce4fdb50b4274ef4ff8eca7e71875ceab2210cb"
+    }
+  },
+  "prompts": [
+    "Propose edit",
+    "Approve and apply",
+    "Run trusted test"
+  ],
+  "before": {
+    "code": 1,
+    "signal": null,
+    "timedOut": false,
+    "elapsedMs": 390,
+    "output": "\u2716 addition (3.204ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 0\n\u2139 fail 1\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 198.567042\n\n\u2716 failing tests:\n\ntest at calc.test.cjs:1:59\n\u2716 addition (3.204ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  -1 !== 5\n  \n      at TestContext.<anonymous> (<fixture>/calc.test.cjs:1:77)\n      at Test.runInAsyncScope (node:async_hooks:226:14)\n      at Test.run (node:internal/test_runner/test:1402:25)\n      at Test.start (node:internal/test_runner/test:1262:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: -1,\n    expected: 5,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n",
+    "passed": false
+  },
+  "fixture": true,
+  "fixtureApprovalHarness": true,
+  "physicalApprovalUI": "NOT_VERIFIED",
+  "keychainAccess": "NOT_GRANTED",
+  "nativeScope": "fresh development profile; stock AI was not disabled in this fixture profile and caused reported OS prompt; final installed profile disables stock AI"
+}

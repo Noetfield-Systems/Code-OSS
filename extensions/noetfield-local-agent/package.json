@@ -1,7 +1,7 @@
 {
   "name": "noetfield-local-agent",
   "displayName": "Noetfield Local Agent",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "publisher": "noetfield",
   "engines": {
     "vscode": "^1.152.0"
@@ -12,7 +12,8 @@
     "onCommand:noetfield.localAgent.githubStatus",
     "onStartupFinished",
     "onView:noetfield.localChat",
-    "onCommand:noetfield.localAgent.openChat"
+    "onCommand:noetfield.localAgent.openChat",
+    "onCommand:noetfield.localAgent.scopedEdit"
   ],
   "contributes": {
     "commands": [
@@ -28,6 +29,10 @@
         "command": "noetfield.localAgent.openChat",
         "title": "Noetfield: Open Local AI Chat",
         "category": "Noetfield"
+      },
+      {
+        "command": "noetfield.localAgent.scopedEdit",
+        "title": "Noetfield: Propose Scoped Edit"
       }
     ],
     "configuration": {

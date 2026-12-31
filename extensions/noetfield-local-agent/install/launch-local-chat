@@ -1,8 +1,8 @@
 #!/bin/zsh
 set -eu
-root="$HOME/Projects/noetfield-code-oss-local-chat-runtime/candidate"
+root="$HOME/Projects/noetfield-code-oss-local-chat-runtime/candidate-v03"
 bundle="${0:A:h:h:h}"
-binary="$bundle/Contents/Resources/Noetfield Code - OSS Native.app/Contents/MacOS/Noetfield Code - OSS"
+binary="$bundle/Contents/Resources/Noetfield Code - OSS Native.app/Contents/MacOS/Noetfield Code - OSS v0.3"
 [[ -x "$binary" ]] || { print -u2 "Bundled Noetfield native package unavailable"; exit 1; }
 [[ -d "$root/profile/User" ]] || { print -u2 "Local Chat profile unavailable"; exit 1; }
 exec "$binary" --user-data-dir "$root/profile" --extensions-dir "$root/extensions" --disable-extension GitHub.copilot-chat --disable-extension GitHub.copilot --new-window "$@" >> "$root/launch.log" 2>&1

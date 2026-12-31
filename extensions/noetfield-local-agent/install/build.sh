@@ -3,10 +3,10 @@
 set -euo pipefail
 ext="$(cd "$(dirname "$0")/.." && pwd)"
 original="$HOME/Applications/Noetfield Code - OSS.app"
-dest="$HOME/Applications/Noetfield Code - OSS v0.2.app"
-runtime="$HOME/Projects/noetfield-code-oss-local-chat-runtime/candidate"
+dest="$HOME/Applications/Noetfield Code - OSS v0.3.app"
+runtime="$HOME/Projects/noetfield-code-oss-local-chat-runtime/candidate-v03"
 [[ -d "$original" && ! -e "$dest" && ! -e "$runtime" ]]
-mkdir -p "$dest/Contents/MacOS" "$dest/Contents/Resources" "$runtime/profile/User" "$runtime/extensions/noetfield.noetfield-local-agent-0.2.0"
+mkdir -p "$dest/Contents/MacOS" "$dest/Contents/Resources" "$runtime/profile/User" "$runtime/extensions/noetfield.noetfield-local-agent-0.3.0"
 native="$dest/Contents/Resources/Noetfield Code - OSS Native.app"
 ditto "$original" "$native"
 target="$native/Contents/Resources/app/extensions/noetfield-local-agent"
@@ -14,8 +14,8 @@ target="$native/Contents/Resources/app/extensions/noetfield-local-agent"
 # Remove only inherited extension in newly copied native bundle, never source app.
 rm -rf "$target"
 mkdir "$target"
-for dir in "$target" "$runtime/extensions/noetfield.noetfield-local-agent-0.2.0"; do
- cp "$ext"/{extension.cjs,transport.cjs,local-chat.cjs,resident-mlx.cjs,package.json} "$dir/"
+for dir in "$target" "$runtime/extensions/noetfield.noetfield-local-agent-0.3.0"; do
+ cp "$ext"/{extension.cjs,transport.cjs,local-chat.cjs,resident-mlx.cjs,coding-view.cjs,coding-workflow.cjs,package.json} "$dir/"
  cp -R "$ext/media" "$dir/"
 done
 cp "$ext/install/settings.json" "$runtime/profile/User/settings.json"

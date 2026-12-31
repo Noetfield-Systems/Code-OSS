@@ -2,20 +2,20 @@
 import json,plistlib,sys
 from pathlib import Path
 root=Path(sys.argv[1]).resolve()
-assert root.name=='Noetfield Code - OSS Native.app' and 'Noetfield Code - OSS v0.2.app' in root.parts
+assert root.name=='Noetfield Code - OSS Native.app' and 'Noetfield Code - OSS v0.3.app' in root.parts
 contents=root/'Contents'
-old='Code - OSS'; brand='Noetfield Code - OSS'; bundle='com.noetfield.codeoss.local.v02'
+old='Code - OSS'; brand='Noetfield Code - OSS v0.3'; bundle='com.noetfield.codeoss.local.v03'
 p=contents/'Info.plist';d=plistlib.loads(p.read_bytes())
 oldexec=d['CFBundleExecutable']
 if oldexec!=brand:
  assert oldexec==old
  (contents/'MacOS'/oldexec).rename(contents/'MacOS'/brand)
-d.update(CFBundleName=brand,CFBundleDisplayName=brand+' v0.2',CFBundleIdentifier=bundle,CFBundleExecutable=brand,CFBundleShortVersionString='0.2.0')
+d.update(CFBundleName=brand,CFBundleDisplayName=brand,CFBundleIdentifier=bundle,CFBundleExecutable=brand,CFBundleShortVersionString='0.3.0')
 icon=contents/'Resources'/(old+'.icns')
 if icon.exists():icon.rename(contents/'Resources'/(brand+'.icns'))
 d['CFBundleIconFile']=brand+'.icns';d['CFBundleIconName']=brand
 for t in d.get('CFBundleURLTypes',[]):
- if 'CFBundleURLSchemes' in t:t['CFBundleURLSchemes']=['noetfield-code-oss-local']
+ if 'CFBundleURLSchemes' in t:t['CFBundleURLSchemes']=['noetfield-code-oss-local-v03']
 p.write_bytes(plistlib.dumps(d))
 for oldhelper in sorted((contents/'Frameworks').glob(old+' Helper*.app')):
  oldname=oldhelper.stem;newname=oldname.replace(old,brand,1)
@@ -27,10 +27,10 @@ for oldhelper in sorted((contents/'Frameworks').glob(old+' Helper*.app')):
  if 'CFBundleDisplayName' in v:v['CFBundleDisplayName']=newname
  info.write_bytes(plistlib.dumps(v));oldhelper.rename(oldhelper.with_name(newname+'.app'))
 p=contents/'Resources/app/product.json';v=json.loads(p.read_text())
-v.update(nameShort=brand,nameLong=brand,applicationName='noetfield-code-oss-local',dataFolderName='.noetfield-code-oss-local',sharedDataFolderName='.noetfield-code-oss-local-shared',serverDataFolderName='.noetfield-code-oss-local-server',darwinBundleIdentifier=bundle,urlProtocol='noetfield-code-oss-local')
+v.update(nameShort=brand,nameLong=brand,applicationName='noetfield-code-oss-local-v03',dataFolderName='.noetfield-code-oss-local-v03',sharedDataFolderName='.noetfield-code-oss-local-v03-shared',serverDataFolderName='.noetfield-code-oss-local-v03-server',darwinBundleIdentifier=bundle,urlProtocol='noetfield-code-oss-local-v03')
 p.write_text(json.dumps(v,indent=2)+'\n')
 # Preserve upstream CLI in nested native bundle: resolve nearest inner app, not outer launcher.
 p=contents/'Resources/app/bin/code';text=p.read_text()
-text=text.replace('echo "${SOURCE_DIR%%${SOURCE_DIR#*.app}}"','(cd "$SOURCE_DIR/../../../.." && pwd)').replace('/MacOS/Code - OSS"','/MacOS/Noetfield Code - OSS"')
+text=text.replace('echo "${SOURCE_DIR%%${SOURCE_DIR#*.app}}"','(cd "$SOURCE_DIR/../../../.." && pwd)').replace('/MacOS/Code - OSS"','/MacOS/Noetfield Code - OSS v0.3"')
 p.write_text(text)
 print('Branded unique app and helper identity:',bundle,'name:',brand)
