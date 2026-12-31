@@ -1,0 +1,18 @@
+{
+  "app": "Noetfield Code - OSS v0.4.app",
+  "version": "0.4.0",
+  "bundle": "com.noetfield.codeoss.local.v04",
+  "name": "Noetfield Code - OSS v0.4",
+  "product": "Noetfield Code - OSS v0.4",
+  "sharedDataFolderName": ".noetfield-code-oss-local-v04-shared",
+  "binarySHA256": "1d4c4c4dfae63ffe9a8ed0a733e58a885a9b0f0b82927fe54566bd41b948fde9",
+  "launcherSHA256": "b0b1126ff28310bf68bc114485b0b70402865689effc35513312ab0f72f06132",
+  "sourceFilesMatched": 12,
+  "builtInChatDisabled": true,
+  "bundledExtensions": 97,
+  "priorV03Preserved": true,
+  "signedVerification": "PASS",
+  "nativeFixture": "PASS; synthetic approval adapter, no physical click acceptance",
+  "finalPackage": "Updated from inactive exact v0.4 preflight because original unversioned source app not present at final build; no prior version modified",
+  "finalStartup": "Not run after final byte sync; avoid additional GUI/keychain interruption"
+}
