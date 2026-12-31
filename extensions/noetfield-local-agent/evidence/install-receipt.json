@@ -1,0 +1,28 @@
+{
+  "code_sha": "3bb1d6ae365d69b3f645c0b89295dc6655723ad6",
+  "app_path": "/Users/sinakazemnezhad/Applications/Noetfield Code - OSS v0.2.app",
+  "outer_identity": "com.noetfield.codeoss.localchat.v02",
+  "native_identity": "com.noetfield.codeoss.local.v02",
+  "native_package_version": "1.152.0",
+  "native_executable_sha256": "a8be93501b2778a4e030c5cd2d11eac87be84e673b103540ae258948a6e9b441",
+  "launcher_sha256": "f6e6f1d1c0de00d67501471c5b67d7097cb3986f412d67b03522d7ac554ac098",
+  "extension_source_bytes_match": {
+    "extension.cjs": true,
+    "transport.cjs": true,
+    "package.json": true,
+    "local-chat.cjs": true,
+    "resident-mlx.cjs": true,
+    "media/chat.css": true,
+    "media/chat.js": true,
+    "media/chat.svg": true
+  },
+  "signed_bundle_verified": true,
+  "helper_identity_count": 4,
+  "shared_data_folder": ".noetfield-code-oss-local-shared",
+  "data_folder": ".noetfield-code-oss-local",
+  "bundle_extension_directory_count": 97,
+  "fresh_profile_ready": true,
+  "stock_credential_access_granted": false,
+  "native_roundtrip_prior_identity_change": "PASS",
+  "post_brand_inference": "NOT_RUN"
+}
