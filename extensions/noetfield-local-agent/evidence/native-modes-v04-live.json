@@ -1,0 +1,260 @@
+{
+  "plan": {
+    "id": "bfc5ce7c-f73f-426b-be6b-1eac11883aa5",
+    "goal": "Fix calc addition; identify source and independent test evidence",
+    "mode": "Plan",
+    "state": "DRAFT_PLAN_REPAIR",
+    "createdAt": "2026-12-31T11:14:53.448Z",
+    "detail": {
+      "revision": "80e11f8678949fbb98980d2629ac0e0c00c6e03a",
+      "indexed": 3,
+      "inspected": 3,
+      "workingTree": "NOT_INSPECTED; committed evidence only",
+      "refs": [
+        {
+          "id": "repo-1",
+          "ref": "git:80e11f8678949fbb98980d2629ac0e0c00c6e03a:calc.test.cjs",
+          "path": "calc.test.cjs",
+          "blob": "aa4b8d35a4baef7d13aa8d9fb1d0f027c7ebd09e",
+          "truncated": false
+        },
+        {
+          "id": "repo-2",
+          "ref": "git:80e11f8678949fbb98980d2629ac0e0c00c6e03a:calc.cjs",
+          "path": "calc.cjs",
+          "blob": "3cad09e7e1361d2fa4a69a55582a04b862f84fc6",
+          "truncated": false
+        },
+        {
+          "id": "repo-3",
+          "ref": "git:80e11f8678949fbb98980d2629ac0e0c00c6e03a:README.md",
+          "path": "README.md",
+          "blob": "1c85f40bc10c5cabbfe04bb9e08d4b925c4da2d4",
+          "truncated": false
+        }
+      ],
+      "mcp": {
+        "server": {
+          "name": "operating-standards",
+          "version": "0.2.3"
+        },
+        "revision": "2fb8ddd27cfcf0f8f8156837f9dda130627f9bf6",
+        "tool": "planning_prepare",
+        "toolCount": 21,
+        "status": "HOST_MODEL_READY"
+      },
+      "decisionQuestions": [
+        "Which measured outcome or acceptance test should define success?",
+        "Should the change remain a single-file repair or require a separately approved wider scope?",
+        "Which observed baseline must remain unchanged?"
+      ],
+      "modelDraft": "{\n  \"purpose\": \"Correct the arithmetic logic in calc.cjs to satisfy the test expectation defined in calc.test.cjs and README.md, ensuring add(2,3) returns 5.\",\n  \"objective\": \"Fix calc addition; identify source and independent test evidence\",\n  \"as_of\": \"2026-12-31T11:14:53.646Z\",\n  \"sources\": [\n    {\n      \"id\": \"repo-1\",\n      \"ref\": \"git:80e11f8678949fbb98980d2629ac0e0c00c6e03a:calc.test.cjs\",\n      \"kind\": \"OBSERVED\",\n      \"finding\": \"const a=require(\\\"node:assert/strict\\\");require(\\\"node:test\\\")(\\\"addition\\\",()=>a.equal(require(\\\"./calc.cjs\\\").add(2,3),5));\\n\",\n      \"inspected_at\": \"2026-12-31T11:14:53.549Z\"\n    },\n    {\n      \"id\": \"repo-2\",\n      \"ref\": \"git:80e11f8678949fbb98980d2629ac0e0c00c6e03a:calc.cjs\",\n      \"kind\": \"OBSERVED\",\n      \"finding\": \"exports.add=(a,b)=>a-b;\\n\",\n      \"inspected_at\": \"2026-12-31T11:14:53.599Z\"\n    },\n    {\n      \"id\": \"repo-3\",\n      \"ref\": \"git:80e11f8678949fbb98980d2629ac0e0c00c6e03a:README.md\",\n      \"kind\": \"OBSERVED\",\n      \"finding\": \"# Synthetic calculation fixture\\nExpected add(2,3)=5.\\n\",\n      \"inspected_at\": \"2026-12-31T11:14:53.646Z\"\n    }\n  ],\n  \"targets\": [\n    {\n      \"id\": \"t1\",\n      \"metric\": \"test_pass_rate\",\n      \"baseline\": \"FAIL\",\n      \"desired\": \"PASS\",\n      \"measurement\": \"node:test output for calc.test.cjs\"\n    },\n    {\n      \"id\": \"t2\",\n      \"metric\": \"logic_correctness\",\n      \"baseline\": \"subtraction (a-b)\",\n      \"desired\": \"addition (a+b)\",\n      \"measurement\": \"Source code inspection of calc.cjs\"\n    }\n  ],\n  \"external_receipts\": [],\n  \"completed_work\": [],\n  \"options\": [\n    {\n      \"id\": \"opt-1\",\n      \"strategy\": \"Direct Code Correction\",\n      \"objective_contribution\": \"Directly addresses the root cause: changing the operator from subtraction to addition in calc.cjs.\",\n      \"economic_impact\": \"Low. Minimal change, low risk of side effects if function is pure.\",\n      \"evidence_quality\": \"High. Based on direct observation of the bug (repo-2) and the requirement (repo-1, repo-3).\",\n      \"time_to_outcome\": \"Immediate. Single line change.\",\n      \"resources\": \"Text editor access to calc.cjs.\",\n      \"opportunity_cost\": \"None.\",\n      \"reversibility\": \"High. Git history preserves the previous state.\",\n      \"dependencies\": [],\n      \"failure_risk\": \"Low. Only if 'add' is intended to be subtraction for some hidden business logic, which contradicts README.md and test name.\"\n    }\n  ],\n  \"selected_option\": \"opt-1\",\n  \"selection_reason\": \"The evidence in repo-2 shows `a-b` while repo-1 and repo-3 explicitly require `add(2,3)` to equal `5`. The only logical fix is changing the operator to `+`. No other options are feasible given the constraints.\",\n  \"single_option_reason\": \"Only one feasible option exists: correcting the operator. Alternative strategies (e.g., changing the test, changing the README) violate the objective to 'Fix calc addition' and preserve the existing test/README as evidence of intent.\",\n  \"decision_requested\": \"Approve the change to calc.cjs: `exports.add=(a,b)=>a+b;`\",\n  \"tasks\": [\n    {\n      \"id\": \"task-1\",\n      \"owner\": \"AGENT\",\n      \"action\": \"Edit calc.cjs to change `a-b` to `a+b`\",\n      \"target_id\": \"t2\",\n      \"expected_receipt\": \"Updated calc.cjs content: `exports.add=(a,b)=>a+b;`\",\n      \"priority\": \"P0\",\n      \"state\": \"READY\",\n      \"dependencies\": [],\n      \"outcome\": \"Source code reflects addition logic.\",\n      \"tools\": [\"file_editor\"],\n      \"resource_estimate\": \"1 minute\",\n      \"acceptance\": \"File content matches expected string.\",\n      \"on_success\": \"Run test suite.\",\n      \"on_failure\": \"Report edit error.\",\n      \"evidence_ids\": [\"repo-2\"],\n      \"urgency\": \"P0\"\n    },\n    {\n      \"id\": \"task-2\",\n      \"owner\": \"AGENT\",\n      \"action\": \"Execute calc.test.cjs\",\n      \"target_id\": \"t1\",\n      \"expected_receipt\": \"Test output: '1 test passed'\",\n      \"priority\": \"P0\",\n      \"state\": \"READY\",\n      \"dependencies\": [\n        {\n          \"id\": \"task-1\",\n          \"reason\": \"Test depends on corrected calc.cjs\"\n        }\n      ],\n      \"outcome\": \"Verification that add(2,3) equals 5.\",\n      \"tools\": [\"node_runner\"],\n      \"resource_estimate\": \"1 minute\",\n      \"acceptance\": \"Exit code 0 and assertion success.\",\n      \"on_success\": \"Mark objective complete.\",\n      \"on_failure\": \"Investigate discrepancy.\",\n      \"evidence_ids\": [\"repo-1\"],\n      \"urgency\": \"P0\"\n    }\n  ]\n}",
+      "usage": {
+        "promptTokens": 926,
+        "completionTokens": 1446
+      },
+      "canonicalReview": {
+        "ok": false,
+        "errors": [
+          {
+            "id": "PLAN_ENVELOPE",
+            "detail": "Invalid identity, version or objective"
+          }
+        ],
+        "runnable": [],
+        "issues": [
+          {
+            "code": "PLAN_ENVELOPE",
+            "detail": "Invalid identity, version or objective"
+          },
+          {
+            "code": "PLAN_ENVELOPE",
+            "detail": "Invalid identity, version or objective"
+          }
+        ],
+        "scoped_status": "REPAIR_GLOBAL",
+        "revision": {
+          "schema": "noetfield.planning-quality.v1",
+          "repository": "Noetfield-Systems/sina-governance-SSOT",
+          "revision": "57570b5e9c2215c5ab62bc769aef386e356e1b78",
+          "blob": "3106eefc0eb72ddee3cfbafb728fd35cde121f8b",
+          "path": "scripts/planning_quality_v1.mjs"
+        },
+        "version": "0.2.0",
+        "authority": "NONE",
+        "truth": "Structural candidate review; caller evidence is not independently verified"
+      },
+      "modelDecision": "Approve the change to calc.cjs: `exports.add=(a,b)=>a+b;`",
+      "independentExactCandidateReview": {
+        "ok": false,
+        "errors": [
+          {
+            "id": "PLAN_ENVELOPE",
+            "detail": "Invalid identity, version or objective"
+          }
+        ],
+        "runnable": [],
+        "issues": [
+          {
+            "code": "PLAN_ENVELOPE",
+            "detail": "Invalid identity, version or objective"
+          },
+          {
+            "code": "PLAN_ENVELOPE",
+            "detail": "Invalid identity, version or objective"
+          }
+        ],
+        "scoped_status": "REPAIR_GLOBAL",
+        "revision": {
+          "schema": "noetfield.planning-quality.v1",
+          "repository": "Noetfield-Systems/sina-governance-SSOT",
+          "revision": "57570b5e9c2215c5ab62bc769aef386e356e1b78",
+          "blob": "3106eefc0eb72ddee3cfbafb728fd35cde121f8b",
+          "path": "scripts/planning_quality_v1.mjs"
+        },
+        "version": "0.2.0",
+        "authority": "NONE",
+        "truth": "Structural candidate review; caller evidence is not independently verified"
+      },
+      "reviewNote": "Native fixture used earlier wrapper; this final direct source-owner canonical review evaluates unchanged exact model candidate. No second model inference.",
+      "hostEnvelopeCandidateReview": {
+        "ok": false,
+        "errors": [
+          {
+            "id": "PLAN_OPTIONS",
+            "detail": "compare feasible strategies or explain why only one is feasible"
+          },
+          {
+            "id": "PLAN_P0",
+            "detail": "unjustified or stale P0 task-1"
+          },
+          {
+            "id": "PLAN_P0",
+            "detail": "unjustified or stale P0 task-2"
+          }
+        ],
+        "runnable": [],
+        "disabled": [],
+        "mode": "advisory_repair_only",
+        "issues": [
+          {
+            "code": "PLAN_OPTIONS",
+            "detail": "compare feasible strategies or explain why only one is feasible"
+          },
+          {
+            "code": "PLAN_P0",
+            "detail": "unjustified or stale P0 task-1"
+          },
+          {
+            "code": "PLAN_P0",
+            "detail": "unjustified or stale P0 task-2"
+          },
+          {
+            "code": "PLAN_OPTIONS",
+            "task_id": "task-1"
+          },
+          {
+            "code": "PLAN_P0",
+            "task_id": "task-1"
+          },
+          {
+            "code": "PLAN_OPTIONS",
+            "task_id": "task-2"
+          },
+          {
+            "code": "PLAN_P0",
+            "task_id": "task-2"
+          }
+        ],
+        "scoped_status": "REPAIR_CANDIDATE",
+        "revision": {
+          "schema": "noetfield.planning-quality.v1",
+          "repository": "Noetfield-Systems/sina-governance-SSOT",
+          "revision": "57570b5e9c2215c5ab62bc769aef386e356e1b78",
+          "blob": "3106eefc0eb72ddee3cfbafb728fd35cde121f8b",
+          "path": "scripts/planning_quality_v1.mjs"
+        },
+        "version": "0.2.0",
+        "authority": "NONE",
+        "truth": "Structural candidate review; caller evidence is not independently verified"
+      },
+      "hostEnvelopeFields": {
+        "schema": "noetfield.planning-quality.v1",
+        "audience": "AGENT",
+        "mode": "DEEP",
+        "material": true
+      }
+    },
+    "todos": [
+      {
+        "title": "Inspect evidence",
+        "state": "DONE"
+      },
+      {
+        "title": "Review next decision",
+        "state": "OPEN"
+      },
+      {
+        "title": "Execute approved change",
+        "state": "OPEN"
+      },
+      {
+        "title": "Verify independent test",
+        "state": "OPEN"
+      }
+    ]
+  },
+  "debug": {
+    "id": "5eb0069e-c342-4eb8-b3bb-bc093a598441",
+    "goal": "Reproduce addition failure",
+    "mode": "Debug",
+    "state": "REPRODUCED_FAILURE",
+    "createdAt": "2026-12-31T11:15:51.382Z",
+    "detail": {
+      "test": "calc.test.cjs",
+      "testSHA": "6ac0c4813a7f1a2768653dcd3294312169ee3530f41fe06499b882a5ae717fc4",
+      "result": {
+        "code": 1,
+        "signal": null,
+        "timedOut": false,
+        "elapsedMs": 143,
+        "output": "✖ addition (5.235709ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 79.515833\n\n✖ failing tests:\n\ntest at calc.test.cjs:1:59\n✖ addition (5.235709ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  -1 !== 5\n  \n      at TestContext.<anonymous> (<fixture>/calc.test.cjs:1:77)\n      at Test.runInAsyncScope (node:async_hooks:226:14)\n      at Test.run (node:internal/test_runner/test:1402:25)\n      at Test.start (node:internal/test_runner/test:1262:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: -1,\n    expected: 5,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n",
+        "passed": false
+      }
+    },
+    "todos": [
+      {
+        "title": "Inspect evidence",
+        "state": "DONE"
+      },
+      {
+        "title": "Review next decision",
+        "state": "OPEN"
+      },
+      {
+        "title": "Execute approved change",
+        "state": "OPEN"
+      },
+      {
+        "title": "Verify independent test",
+        "state": "OPEN"
+      }
+    ]
+  },
+  "mcp": {
+    "state": "READ_ONLY_CONFIRMED",
+    "server": {
+      "name": "operating-standards",
+      "version": "0.2.3"
+    },
+    "tool": "standards_search",
+    "toolCount": 21
+  },
+  "prompts": [
+    "Draft plan",
+    "Run trusted test"
+  ],
+  "sourceUnchanged": true,
+  "issueCount": 3,
+  "syntheticApprovalHarness": true
+}
