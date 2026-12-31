@@ -1,0 +1,9 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),{createHermesClient}=require('./transport.cjs');
+const done={status:'completed',session_id:'s1',message:{content:'ok'}};
+const mock=(body=done,status=200)=>{let calls=[];return {calls,fetch:async (u,o)=>{calls.push([u,o]);return {status,json:async()=>body}}}};
+test('exact request and response',async()=>{const m=mock(),c=createHermesClient(m.fetch,'fixture');assert.deepEqual(await c.chat('s1','goal'),{session_id:'s1',status:'completed',content:'ok'});const [u,o]=m.calls[0];assert.equal(u,'http://127.0.0.1:18642/api/sessions/s1/chat');assert.deepEqual(JSON.parse(o.body),{input:'goal'});assert.equal(o.redirect,'error');assert.equal(m.calls.length,1)});
+test('session create exact identity',async()=>{const m=mock({session:{id:'s1'}},201);assert.equal(await createHermesClient(m.fetch,'k').createSession('s1','test'),'s1');assert.equal(m.calls[0][0],'http://127.0.0.1:18642/api/sessions');});
+test('invalid session and timeout never dispatch',async()=>{const m=mock(),c=createHermesClient(m.fetch,'k');for(const id of ['s1\n','../x','',null])await assert.rejects(c.chat(id,'goal'));for(const t of [1,NaN,1300.5,240001])await assert.rejects(c.chat('s1','goal',t));assert.equal(m.calls.length,0)});
+test('mismatch not accepted',async()=>{for(const d of [{...done,session_id:'s2'},{...done,status:'running'},{...done,message:{}}]){const m=mock(d);await assert.rejects(createHermesClient(m.fetch,'k').chat('s1','p'))}});
+test('network uncertainty sanitized and no retry',async()=>{let n=0;const c=createHermesClient(async()=>{n++;throw Error('fixture-secret');},'k');await assert.rejects(c.chat('s1','goal'),e=>!e.message.includes('fixture-secret'));assert.equal(n,1)});
+test('bad auth key denied',()=>{assert.throws(()=>createHermesClient(()=>{},'bad\nkey'));});
