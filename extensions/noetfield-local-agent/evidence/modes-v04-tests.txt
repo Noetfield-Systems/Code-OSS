@@ -1,0 +1,31 @@
+✔ exact full file proposal only (1.552209ms)
+✔ reject traversal, private, symlink, unsupported and modified files (12.154958ms)
+✔ actual separate Node verifier detects before and after (318.092708ms)
+✔ fixed argv timeout (107.599875ms)
+✔ private paths excluded (1.151291ms)
+✔ committed exact evidence excludes uncommitted changes (356.089625ms)
+✔ actual pinned stdio MCP discovery and canonical prepare (228.192417ms)
+✔ issues do not claim completed work (0.718417ms)
+✔ canonical critique rejects incomplete advisory candidate rather than approving (181.924334ms)
+✔ single exact resident, fixed loopback and bounded text only (1.282709ms)
+✔ denies absent or ambiguous model and wrong model (0.669875ms)
+✔ denies malformed, oversized, system role and nontext before transport (1.224542ms)
+✔ tool calls and empty outputs rejected (0.762334ms)
+✔ thinking markup discarded from returned content (0.301167ms)
+✔ network failure sanitized and no fallback (0.473917ms)
+✔ cancellation before POST (0.68925ms)
+✔ exact model suffix and bounded text preserve role (0.887083ms)
+✔ exact request and response (1.644625ms)
+✔ session create exact identity (0.325833ms)
+✔ invalid session and timeout never dispatch (0.549083ms)
+✔ mismatch not accepted (0.978208ms)
+✔ network uncertainty sanitized and no retry (0.396666ms)
+✔ bad auth key denied (0.122708ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 836.108417

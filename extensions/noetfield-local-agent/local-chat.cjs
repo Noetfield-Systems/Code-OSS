@@ -43,18 +43,19 @@ function activateLocalChat(context,output){
  });
  participant.iconPath=vscode.Uri.joinPath(context.extensionUri,"media","chat.svg");context.subscriptions.push(participant);
  const coding=require("./coding-view.cjs").setupCoding(context,output);
- const view=new LocalChatView(context,model,coding);
+ const modes=require("./modes-view.cjs").createModes(context,output,coding);
+ const view=new LocalChatView(context,model,coding,modes);
  context.subscriptions.push(vscode.window.registerWebviewViewProvider("noetfield.localChat",view,{webviewOptions:{retainContextWhenHidden:true}}));
  context.subscriptions.push(vscode.commands.registerCommand("noetfield.localAgent.openChat",()=>vscode.commands.executeCommand("noetfield.localChat.focus")));
  // A dedicated native IDE view, independent of any Copilot extension/provider.
  if(vscode.workspace.getConfiguration("noetfield.localAgent").get("openChatOnLaunch",false))setTimeout(()=>vscode.commands.executeCommand("noetfield.localChat.focus"),900);
 }
 class LocalChatView{
- constructor(context,selectModel,coding){this.coding=coding;this.ctx=context;this.selectModel=selectModel;this.active=null;this.history=context.workspaceState.get("localChat.history.v1",[]);this.attachment=null}
+ constructor(context,selectModel,coding,modes){this.coding=coding;this.modes=modes;this.ctx=context;this.selectModel=selectModel;this.active=null;this.history=context.workspaceState.get("localChat.history.v1",[]);this.attachment=null}
  async resolveWebviewView(view){
   this.view=view;view.webview.options={enableScripts:true,localResourceRoots:[vscode.Uri.joinPath(this.ctx.extensionUri,"media")]};
   const n=crypto.randomBytes(16).toString("hex"),css=view.webview.asWebviewUri(vscode.Uri.joinPath(this.ctx.extensionUri,"media","chat.css")),js=view.webview.asWebviewUri(vscode.Uri.joinPath(this.ctx.extensionUri,"media","chat.js"));
-  view.webview.html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src ${view.webview.cspSource}; script-src 'nonce-${n}';"><link rel="stylesheet" href="${css}"></head><body><header><div><div class="eyebrow">NOETFIELD · LOCAL WORKSPACE</div><h1>Local Agent</h1><p>Qwen 3.6 · resident MLX</p></div><button id="new" title="Clear local chat" aria-label="New local chat">＋</button></header><div class="status" id="status">Checking resident model…</div><div class="boundary">Local chat and reviewed edits · No Copilot · No cloud</div><div id="messages" role="log"></div><div id="attachment" hidden></div><div class="composer"><textarea id="prompt" maxlength="4000" aria-label="Message the local agent" placeholder="Ask about code, a concept, or selected text…"></textarea><div class="actions"><button id="attach">＋ Attach selection</button><button id="edit">Propose edit</button><button id="send" class="primary">Send ↑</button><button id="cancel" hidden>Cancel</button></div></div><footer>Private resident model · edits and tests require approval</footer><script nonce="${n}" src="${js}"></script></body></html>`;
+  view.webview.html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src ${view.webview.cspSource}; script-src 'nonce-${n}';"><link rel="stylesheet" href="${css}"></head><body><header><div><div class="eyebrow">NOETFIELD · LOCAL WORKSPACE</div><h1>Local Agent</h1><p>Qwen 3.6 · resident MLX</p></div><button id="new" title="Clear local chat" aria-label="New local chat">＋</button></header><div class="status" id="status">Checking resident model…</div><div class="boundary">Local chat and reviewed edits · No Copilot · No cloud</div><div class="modebar" role="group" aria-label="Execution mode"><button data-mode="Ask" class="selected">Ask</button><button data-mode="Plan">Plan</button><button data-mode="Debug">Debug</button><button data-mode="Agent">Agent</button></div><div id="mode-help" class="boundary">Read-only conversation</div><div class="workbar"><button id="issues">Issues & todos</button><button id="mcp">MCP standards</button></div><div id="work-items" hidden></div><div id="messages" role="log"></div><div id="attachment" hidden></div><div class="composer"><textarea id="prompt" maxlength="4000" aria-label="Message the local agent" placeholder="Ask about code, a concept, or selected text…"></textarea><div class="actions"><button id="attach">＋ Attach selection</button><button id="edit">Propose edit</button><button id="send" class="primary">Send ↑</button><button id="cancel" hidden>Cancel</button></div></div><footer>Private resident model · edits and tests require approval</footer><script nonce="${n}" src="${js}"></script></body></html>`;
   view.webview.onDidReceiveMessage(async msg=>{if(!msg||typeof msg.action!=="string")return;switch(msg.action){
    case "ready":await this.refresh();break;
    case "new":if(!this.active){this.history=[];this.attachment=null;await this.ctx.workspaceState.update("localChat.history.v1",[]);this.post({type:"history",items:[]});this.post({type:"attachment",value:null})}break;
@@ -62,6 +63,9 @@ class LocalChatView{
    case "detach":this.attachment=null;this.post({type:"attachment",value:null});break;
    case "cancel":this.active?.cancel();break;
    case "edit":try{const r=await this.coding(msg.text);this.post({type:"notice",text:r?("Scoped coding: "+r.state):"Cancelled; no edit."});}catch(e){this.post({type:"notice",text:e.message})}break;
+   case "issues":this.post({type:"work",items:this.modes.get()});break;
+   case "mcp":try{const result=await this.modes.mcp(msg.text);this.post({type:"work",items:[result]});}catch(e){this.post({type:"notice",text:e.message})}break;
+   case "workflow":try{this.post({type:"busy",value:true});const row=await this.modes.run(msg.mode,msg.text,msg.parentId);this.post({type:"work",items:this.modes.get()});this.post({type:"notice",text:row?row.state:"Cancelled"});}catch(e){this.post({type:"notice",text:e.message});}finally{this.post({type:"busy",value:false})}break;
    case "send":await this.send(msg.text);break;
   }});
  }

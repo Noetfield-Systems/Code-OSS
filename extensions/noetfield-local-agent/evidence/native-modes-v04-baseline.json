@@ -1,0 +1,124 @@
+{
+  "plan": {
+    "id": "5bd6d1fe-7e11-48d5-8ce4-fb730b1e2963",
+    "goal": "Fix calc addition; identify source and independent test evidence",
+    "mode": "Plan",
+    "state": "EVIDENCE_READY",
+    "createdAt": "2026-12-31T11:14:14.847Z",
+    "detail": {
+      "revision": "80e11f8678949fbb98980d2629ac0e0c00c6e03a",
+      "indexed": 3,
+      "inspected": 3,
+      "workingTree": "NOT_INSPECTED; committed evidence only",
+      "refs": [
+        {
+          "id": "repo-1",
+          "ref": "git:80e11f8678949fbb98980d2629ac0e0c00c6e03a:calc.test.cjs",
+          "path": "calc.test.cjs",
+          "blob": "aa4b8d35a4baef7d13aa8d9fb1d0f027c7ebd09e",
+          "truncated": false
+        },
+        {
+          "id": "repo-2",
+          "ref": "git:80e11f8678949fbb98980d2629ac0e0c00c6e03a:calc.cjs",
+          "path": "calc.cjs",
+          "blob": "3cad09e7e1361d2fa4a69a55582a04b862f84fc6",
+          "truncated": false
+        },
+        {
+          "id": "repo-3",
+          "ref": "git:80e11f8678949fbb98980d2629ac0e0c00c6e03a:README.md",
+          "path": "README.md",
+          "blob": "1c85f40bc10c5cabbfe04bb9e08d4b925c4da2d4",
+          "truncated": false
+        }
+      ],
+      "mcp": {
+        "server": {
+          "name": "operating-standards",
+          "version": "0.2.3"
+        },
+        "revision": "2fb8ddd27cfcf0f8f8156837f9dda130627f9bf6",
+        "tool": "planning_prepare",
+        "toolCount": 21,
+        "status": "HOST_MODEL_READY"
+      },
+      "decisionQuestions": [
+        "Which measured outcome or acceptance test should define success?",
+        "Should the change remain a single-file repair or require a separately approved wider scope?",
+        "Which observed baseline must remain unchanged?"
+      ]
+    },
+    "todos": [
+      {
+        "title": "Inspect evidence",
+        "state": "DONE"
+      },
+      {
+        "title": "Review next decision",
+        "state": "OPEN"
+      },
+      {
+        "title": "Execute approved change",
+        "state": "OPEN"
+      },
+      {
+        "title": "Verify independent test",
+        "state": "OPEN"
+      }
+    ]
+  },
+  "debug": {
+    "id": "d7fa027d-3ca3-4ca6-bfd9-0dea9c215db0",
+    "goal": "Reproduce addition failure",
+    "mode": "Debug",
+    "state": "REPRODUCED_FAILURE",
+    "createdAt": "2026-12-31T11:14:15.182Z",
+    "detail": {
+      "test": "calc.test.cjs",
+      "testSHA": "6ac0c4813a7f1a2768653dcd3294312169ee3530f41fe06499b882a5ae717fc4",
+      "result": {
+        "code": 1,
+        "signal": null,
+        "timedOut": false,
+        "elapsedMs": 136,
+        "output": "\u2716 addition (1.751209ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 0\n\u2139 fail 1\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 72.305334\n\n\u2716 failing tests:\n\ntest at calc.test.cjs:1:59\n\u2716 addition (1.751209ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  -1 !== 5\n  \n      at TestContext.<anonymous> (<fixture>/calc.test.cjs:1:77)\n      at Test.runInAsyncScope (node:async_hooks:226:14)\n      at Test.run (node:internal/test_runner/test:1402:25)\n      at Test.start (node:internal/test_runner/test:1262:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: -1,\n    expected: 5,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n",
+        "passed": false
+      }
+    },
+    "todos": [
+      {
+        "title": "Inspect evidence",
+        "state": "DONE"
+      },
+      {
+        "title": "Review next decision",
+        "state": "OPEN"
+      },
+      {
+        "title": "Execute approved change",
+        "state": "OPEN"
+      },
+      {
+        "title": "Verify independent test",
+        "state": "OPEN"
+      }
+    ]
+  },
+  "mcp": {
+    "state": "READ_ONLY_CONFIRMED",
+    "server": {
+      "name": "operating-standards",
+      "version": "0.2.3"
+    },
+    "tool": "standards_search",
+    "toolCount": 21
+  },
+  "prompts": [
+    "Draft plan",
+    "Run trusted test"
+  ],
+  "sourceUnchanged": true,
+  "issueCount": 3,
+  "syntheticApprovalHarness": true
+}

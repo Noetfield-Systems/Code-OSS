@@ -1,7 +1,7 @@
 {
   "name": "noetfield-local-agent",
   "displayName": "Noetfield Local Agent",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "publisher": "noetfield",
   "engines": {
     "vscode": "^1.152.0"
