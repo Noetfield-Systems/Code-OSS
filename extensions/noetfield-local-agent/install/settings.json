@@ -1,0 +1,11 @@
+{
+  "noetfield.localAgent.openChatOnLaunch": true,
+  "telemetry.telemetryLevel": "off",
+  "extensions.autoUpdate": false,
+  "extensions.autoCheckUpdates": false,
+  "update.mode": "none",
+  "workbench.startupEditor": "none",
+  "workbench.colorTheme": "Default Dark Modern",
+  "workbench.secondarySideBar.defaultVisibility": "visible",
+  "chat.disableAIFeatures": true
+}

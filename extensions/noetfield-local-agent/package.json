@@ -1,3 +1,88 @@
 {
-  "name":"noetfield-local-agent","displayName":"Noetfield Local Agent","version":"0.1.0","publisher":"noetfield","engines":{"vscode":"^1.90.0"},"main":"./extension.cjs","activationEvents":["onCommand:noetfield.localAgent.open","onCommand:noetfield.localAgent.githubStatus"],"contributes":{"commands":[{"command":"noetfield.localAgent.open","title":"Noetfield: Open Local Agent Session"},{"command":"noetfield.localAgent.githubStatus","title":"Noetfield: Check GitHub Session"}],"configuration":{"title":"Noetfield Local Agent","properties":{"noetfield.localAgent.profileDirectory":{"type":"string","default":"","scope":"machine","description":"Owner-selected existing local Hermes profile directory. Local authentication material stays inside extension host and is never sent apart from the configured loopback service."}}}}
+  "name": "noetfield-local-agent",
+  "displayName": "Noetfield Local Agent",
+  "version": "0.2.0",
+  "publisher": "noetfield",
+  "engines": {
+    "vscode": "^1.152.0"
+  },
+  "main": "./extension.cjs",
+  "activationEvents": [
+    "onCommand:noetfield.localAgent.open",
+    "onCommand:noetfield.localAgent.githubStatus",
+    "onStartupFinished",
+    "onView:noetfield.localChat",
+    "onCommand:noetfield.localAgent.openChat"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "noetfield.localAgent.open",
+        "title": "Noetfield: Open Local Agent Session"
+      },
+      {
+        "command": "noetfield.localAgent.githubStatus",
+        "title": "Noetfield: Check GitHub Session"
+      },
+      {
+        "command": "noetfield.localAgent.openChat",
+        "title": "Noetfield: Open Local AI Chat",
+        "category": "Noetfield"
+      }
+    ],
+    "configuration": {
+      "title": "Noetfield Local Agent",
+      "properties": {
+        "noetfield.localAgent.profileDirectory": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Owner-selected existing local Hermes profile directory. Local authentication material stays inside extension host and is never sent apart from the configured loopback service."
+        },
+        "noetfield.localAgent.openChatOnLaunch": {
+          "type": "boolean",
+          "default": false,
+          "scope": "machine",
+          "description": "Open the independent local chat view in the explicitly selected IDE profile."
+        }
+      }
+    },
+    "languageModelChatProviders": [
+      {
+        "vendor": "noetfield-local",
+        "displayName": "Noetfield Local MLX"
+      }
+    ],
+    "chatParticipants": [
+      {
+        "id": "noetfield.localAgent.chat",
+        "name": "noetfield",
+        "fullName": "Noetfield Local Agent",
+        "description": "Chat with the one resident local MLX model; no Copilot or cloud fallback."
+      }
+    ],
+    "viewsContainers": {
+      "secondarySidebar": [
+        {
+          "id": "noetfield-chat",
+          "title": "Noetfield Chat",
+          "icon": "media/chat.svg"
+        }
+      ]
+    },
+    "views": {
+      "noetfield-chat": [
+        {
+          "type": "webview",
+          "id": "noetfield.localChat",
+          "name": "Local Chat",
+          "icon": "media/chat.svg",
+          "contextualTitle": "Noetfield Local Chat"
+        }
+      ]
+    }
+  },
+  "extensionKind": [
+    "workspace"
+  ]
 }

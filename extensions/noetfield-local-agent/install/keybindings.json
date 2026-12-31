@@ -1,0 +1,4 @@
+[
+  { "key": "ctrl+cmd+i", "command": "-workbench.action.chat.open" },
+  { "key": "ctrl+cmd+i", "command": "noetfield.localAgent.openChat" }
+]

@@ -17,6 +17,7 @@ async function client(){
 function activate(context){
   const output=vscode.window.createOutputChannel("Noetfield Local Agent");
   context.subscriptions.push(output);
+  require("./local-chat.cjs").activateLocalChat(context,output);
   let active=false;
   context.subscriptions.push(vscode.commands.registerCommand("noetfield.localAgent.githubStatus",async()=>{
     const scopes=["read:user","repo","user:email","workflow"];
